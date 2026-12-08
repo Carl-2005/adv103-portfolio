@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADV103 • Educational Tour Portfolio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            gemini: {
+              bg: '#080c17',
+              surface: '#0f1629',
+              card: '#131c33',
+              border: '#1e2b4d',
+              blue: '#4285f4',
+              sky: '#8ab4f8',
+              indigo: '#6366f1',
+              purple: '#a855f7',
+              cyan: '#38bdf8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Gemini Glows, Lanyard Sway & 3D Flip Mechanics */
+    body {
+      background: linear-gradient(165deg, #060913 0%, #0b1224 38%, #0d1730 72%, #070b16 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Realistic Multi-Layered Gemini Backlights */
+    .gemini-aurora {
+      position: relative;
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(66, 133, 244, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 84% 14%, rgba(139, 92, 246, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 76% 32%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 22% 58%, rgba(99, 102, 241, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 80% 84%, rgba(66, 133, 244, 0.16) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Gemini Text Gradient */
+    .gemini-text-gradient {
+      background: linear-gradient(120deg, #93c5fd 0%, #38bdf8 34%, #818cf8 68%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.25));
+    }
+
+    /* Cosmic Gemini Neon Hover Highlight + Subtle Zoom on Hero Title */
+    .hero-sunset-hover {
+      display: inline-block;
+      will-change: transform, filter;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-sunset-hover:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.65)) drop-shadow(0 0 34px rgba(168, 85, 247, 0.52));
+    }
+
+    /* Cosmic Sky-to-Indigo Text Gradient + Typewriter Caret */
+    .red-orange-gradient {
+      background: linear-gradient(110deg, #60a5fa 0%, #3b82f6 38%, #2563eb 72%, #1d4ed8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 10px rgba(37, 99, 235, 0.35));
+    }
+
+    .typewriter-caret::after {
+      content: "|";
+      display: inline-block;
+      margin-left: 2px;
+      color: #3b82f6;
+      -webkit-text-fill-color: #3b82f6;
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+      animation: blinkCaret 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Moving Water Gradient Background for Journals Section */
+    .journal-water-bg {
+      background: linear-gradient(-45deg, #061326, #0a2540, #083344, #0c1d3a, #06283d);
+      background-size: 300% 300%;
+      will-change: background-position;
+      animation: waterFlow 18s ease-in-out infinite;
+    }
+
+    @keyframes waterFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Moving Sky-Colored Gradient Background for Tour Picture Albums */
+    .albums-sky-bg {
+      background: linear-gradient(-45deg, #071933, #0c2d57, #0e3b6e, #0a2244, #0d3666);
+      background-size: 300% 300%;
+      will-change: background-position;
+      animation: skyDrift 20s ease-in-out infinite;
+    }
+
+    @keyframes skyDrift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Pop-out Modal Entrance Animation */
+    @keyframes albumPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-album-pop {
+      will-change: transform, opacity;
+      animation: albumPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Falling Celebration Ribbons / Confetti */
+    @keyframes ribbonFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) rotateX(0deg);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(540deg) rotateX(360deg);
+        opacity: 0;
+      }
+    }
+    .celebration-ribbon {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 3px;
+      animation: ribbonFall linear forwards;
+    }
+
+    /* Gemini Border Gradient */
+    .gemini-border-glow {
+      position: relative;
+    }
+    .gemini-border-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(147, 197, 253, 0.55), rgba(168, 85, 247, 0.42), rgba(56, 189, 248, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Smooth Spring-Driven Hanging Lanyard Assembly */
+    .lanyard-pendulum {
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    /* Realistic Woven Nylon Lanyard Strap Texture */
+    .lanyard-strap {
+      background-color: #0e172a;
+      background-image:
+        linear-gradient(90deg, rgba(138, 180, 248, 0.28) 0px, rgba(138, 180, 248, 0.28) 2px, transparent 2px, transparent calc(100% - 2px), rgba(138, 180, 248, 0.28) calc(100% - 2px)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(30, 41, 59, 0.95) 0px,
+          rgba(30, 41, 59, 0.95) 3px,
+          rgba(15, 23, 42, 0.98) 3px,
+          rgba(15, 23, 42, 0.98) 6px
+        );
+      box-shadow:
+        inset 0 0 10px rgba(0, 0, 0, 0.85),
+        0 12px 26px rgba(2, 6, 23, 0.75);
+    }
+
+    /* Realistic PVC Security Micro-Grid & Hologram */
+    .id-pvc-pattern {
+      background-image:
+        radial-gradient(rgba(147, 197, 253, 0.08) 1px, transparent 1px),
+        linear-gradient(160deg, rgba(23, 37, 74, 0.96) 0%, rgba(12, 20, 40, 0.98) 52%, rgba(8, 13, 27, 0.99) 100%);
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    /* 3D Perspective & Card Flip */
+    .id-perspective {
+      perspective: 1600px;
+    }
+
+    .id-tilt-wrapper {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .id-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .id-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .id-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow:
+        0 24px 48px -12px rgba(2, 6, 23, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .id-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle Dynamic Holographic Shimmer on ID Card */
+    .id-holo-sheen {
+      background: linear-gradient(
+        118deg,
+        transparent 18%,
+        rgba(147, 197, 253, 0.09) 38%,
+        rgba(192, 132, 252, 0.13) 50%,
+        rgba(56, 189, 248, 0.08) 62%,
+        transparent 80%
+      );
+      pointer-events: none;
+    }
+
+    /* Realistic CSS Barcode Strip */
+    .id-barcode {
+      background: repeating-linear-gradient(
+        90deg,
+        #cbd5e1 0px,
+        #cbd5e1 2px,
+        transparent 2px,
+        transparent 4px,
+        #cbd5e1 4px,
+        #cbd5e1 5px,
+        transparent 5px,
+        transparent 8px,
+        #cbd5e1 8px,
+        #cbd5e1 11px,
+        transparent 11px,
+        transparent 13px
+      );
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2b4d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4285f4;
+    }
+  </style>
+</head>
+<body class="gemini-aurora min-h-screen font-sans antialiased selection:bg-gemini-blue/30 selection:text-white">
+
+  <!-- Ambient Volumetric Backlight Orbs -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-32 left-1/4 w-[480px] h-[480px] rounded-full bg-blue-500/10 blur-[130px]"></div>
+    <div class="absolute top-12 right-10 w-[440px] h-[440px] rounded-full bg-purple-500/15 blur-[130px]"></div>
+    <div class="absolute bottom-10 left-10 w-[420px] h-[420px] rounded-full bg-sky-500/10 blur-[140px]"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY NAVIGATION BAR                                             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#070b16]/85 border-b border-gemini-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Course Tag -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gemini-blue via-gemini-indigo to-gemini-purple flex items-center justify-center shadow-lg shadow-gemini-blue/25 group-hover:scale-105 transition">
+          <i class="fa-solid fa-sparkles text-white text-sm"></i>
+        </div>
+        <div>
+          <span class="font-bold tracking-tight text-white text-base sm:text-lg">ADV103</span>
+          <span class="hidden sm:inline-block text-xs font-mono text-sky-300 ml-2 px-2.5 py-0.5 rounded-full bg-gemini-blue/15 border border-gemini-blue/35">
+            Educational Tour Portfolio
+          </span>
+        </div>
+      </a>
+
+      <!-- Top-to-Bottom Section Links -->
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-slate-200">
+        <a href="#top" class="hover:text-sky-300 transition">Overview</a>
+        <a href="#journals" class="hover:text-sky-300 transition">Journals</a>
+        <a href="#gallery" class="hover:text-sky-300 transition">Photo Gallery</a>
+        <a href="#certificates" class="hover:text-sky-300 transition">Certificates</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO + TOP-RIGHT INTERACTIVE 3D HANGING ID WITH SLING       -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative z-10 pt-0 pb-16 sm:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+
+        <!-- LEFT COLUMN: Portfolio Header & Summary (Top-to-Bottom Flow) -->
+        <div class="lg:col-span-7 pt-10 sm:pt-16 lg:pt-20 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f172a]/90 border border-gemini-border text-xs font-mono text-sky-300 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>AY 2025–2026 • ADV103 FINAL REQUIREMENT</span>
+          </div>
+
+          <div class="relative">
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-full bg-gradient-to-r from-blue-500/15 via-sky-400/15 to-purple-500/15 blur-2xl"></div>
+            <h1 class="hero-sunset-hover relative text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] cursor-default">
+              Educational Tour &amp; <br class="hidden sm:block" />
+              <span class="gemini-text-gradient">Field Study Portfolio</span>
+            </h1>
+          </div>
+
+          <p id="hero-subtitle" class="red-orange-gradient typewriter-caret text-base sm:text-lg max-w-2xl leading-relaxed font-medium min-h-[5.25rem] sm:min-h-[3.5rem]"></p>
+
+          <!-- Quick Navigation CTA Pills -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#journals" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gemini-blue to-gemini-indigo hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-gemini-blue/25 transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Read Tour Journals</span>
+            </a>
+            <a href="#gallery" class="px-5 py-3 rounded-xl bg-[#111a30]/90 hover:bg-gemini-card text-slate-100 border border-gemini-border font-medium text-sm transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-images text-sky-300"></i>
+              <span>View Pictures</span>
+            </a>
+            <a href="#certificates" class="px-5 py-3 rounded-xl bg-[#111a30]/90 hover:bg-gemini-card text-slate-100 border border-gemini-border font-medium text-sm transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-award text-purple-300"></i>
+              <span>Certificates</span>
+            </a>
+          </div>
+
+          <!-- Dynamic Portfolio Counters -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 max-w-xl">
+            <div class="p-4 rounded-2xl bg-[#0e1629]/85 backdrop-blur-md border border-gemini-border/90 shadow-lg">
+              <div id="stat-journals" class="text-2xl sm:text-3xl font-bold text-white">04</div>
+              <div class="text-xs text-slate-300 mt-0.5">Journal Entries</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#0e1629]/85 backdrop-blur-md border border-gemini-border/90 shadow-lg">
+              <div id="stat-photos" class="text-2xl sm:text-3xl font-bold text-sky-300">05</div>
+              <div class="text-xs text-slate-300 mt-0.5">Tour Albums</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#0e1629]/85 backdrop-blur-md border border-gemini-border/90 shadow-lg">
+              <div id="stat-certs" class="text-2xl sm:text-3xl font-bold text-purple-300">01</div>
+              <div class="text-xs text-slate-300 mt-0.5">Certificate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TOP-RIGHT: INTERACTIVE 3D HANGING ID BADGE WITH MEDIUM SLING    -->
+        <!-- =============================================================== -->
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-start relative">
+          <!-- Backlight Halo Directly Behind the Hanging ID -->
+          <div aria-hidden="true" class="pointer-events-none absolute top-28 right-4 sm:right-12 w-72 h-80 rounded-full bg-gradient-to-tr from-blue-500/20 via-indigo-500/20 to-purple-500/20 blur-3xl"></div>
+
+          <!-- Anchor Ceiling Mount & Medium-Length Lanyard Assembly -->
+          <div id="lanyard-pendulum" class="lanyard-pendulum flex flex-col items-center select-none w-full max-w-[330px] sm:max-w-[350px] relative z-10">
+
+            <!-- Top Ceiling Anchor Bracket -->
+            <div class="w-20 h-3 rounded-b-xl bg-gradient-to-b from-slate-600 to-slate-800 border-x border-b border-slate-400/40 shadow-lg flex items-center justify-center">
+              <div class="w-10 h-1 rounded-full bg-slate-950/80"></div>
+            </div>
+
+            <!-- Medium-Length Woven Lanyard Strap (Sling) -->
+            <div class="relative flex flex-col items-center">
+              <div class="w-8 h-32 sm:h-36 lanyard-strap border-x border-sky-400/35 relative overflow-hidden flex flex-col items-center justify-around py-3">
+                <span class="text-[9px] font-mono tracking-[0.22em] text-sky-300/90 uppercase -rotate-90 whitespace-nowrap font-semibold">
+                  ADV103
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400/50"></span>
+                <span class="text-[9px] font-mono tracking-[0.2em] text-purple-300/90 uppercase -rotate-90 whitespace-nowrap font-semibold">
+                  CET • TOUR
+                </span>
+              </div>
+
+              <!-- Realistic Crimped Metal Retainer & Plastic Breakaway Buckle -->
+              <div class="w-10 h-4 rounded-md bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 border border-slate-500/60 shadow-md flex items-center justify-center -mt-0.5 z-10">
+                <div class="w-6 h-1 rounded-full bg-sky-400/70"></div>
+              </div>
+              <!-- Brushed Steel Split O-Ring -->
+              <div class="w-5 h-5 rounded-full border-[3px] border-slate-300 shadow-md -mt-1 z-10 bg-transparent"></div>
+              <!-- Metallic Lobster Clasp & Card Slot Clip -->
+              <div class="w-9 h-4 rounded-t-md bg-gradient-to-r from-slate-400 via-slate-100 to-slate-400 border-x border-t border-white/60 -mt-1.5 z-20 shadow-md flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-slate-600"></div>
+              </div>
+            </div>
+
+            <!-- 3D FLIPPABLE REALISTIC PVC ID CARD CONTAINER -->
+            <div
+              id="id-card-container"
+              class="id-perspective w-full h-[468px] sm:h-[488px] -mt-1 cursor-pointer group"
+              role="button"
+              tabindex="0"
+              aria-label="Interactive Student ID Card. Click to flip between front profile and back description."
+            >
+              <div id="id-tilt-wrapper" class="id-tilt-wrapper w-full h-full">
+                <div id="id-flip-inner" class="id-flip-inner rounded-[1.25rem]">
+
+                  <!-- ===================================================== -->
+                  <!-- FRONT OF ID: REALISTIC PVC LAYOUT + PHOTO + NAME      -->
+                  <!-- ===================================================== -->
+                  <div class="id-face gemini-border-glow id-pvc-pattern p-5 flex flex-col justify-between">
+                    <div id="id-holo-front" class="id-holo-sheen absolute inset-0"></div>
+
+                    <!-- Top Lanyard Slot Punch & Realistic Institutional Header -->
+                    <div class="relative z-10">
+                      <!-- Realistic Reinforced PVC Slot Punch -->
+                      <div class="w-16 h-3 mx-auto rounded-full bg-[#050811] border border-slate-500/70 mb-3.5 shadow-inner flex items-center justify-center">
+                        <div class="w-12 h-1 rounded-full bg-slate-900"></div>
+                      </div>
+
+                      <!-- College of Engineering and Technology Header -->
+                      <div class="flex items-center justify-between gap-2 border-b border-sky-400/25 pb-3">
+                        <div class="flex items-center gap-2.5">
+                          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-gemini-blue via-indigo-500 to-purple-500 flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-md shadow-blue-500/30">
+                            <i class="fa-solid fa-gear"></i>
+                          </div>
+                          <div class="text-left">
+                            <p id="id-school-label" class="text-[10.5px] font-bold tracking-wide uppercase text-white leading-tight">
+                              College of Engineering and Technology
+                            </p>
+                            <p class="text-[9.5px] font-mono text-sky-300 mt-0.5 tracking-wider">OFFICIAL STUDENT DELEGATE ID</p>
+                          </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-blue-500/20 text-sky-200 border border-sky-400/40 shrink-0">
+                          ADV103
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Student Portrait Frame + EMV-Style Holographic Chip Accent -->
+                    <div class="my-2.5 flex flex-col items-center relative z-10">
+                      <div class="relative">
+                        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl p-1 bg-gradient-to-tr from-blue-500 via-sky-300 to-purple-500 shadow-xl shadow-blue-950/80">
+                          <img
+                            id="id-student-photo"
+                            src="https://i.postimg.cc/8PSfNcc8/10da2c08-d915-491c-a884-3ab16c0fa415.jpg"
+                            referrerpolicy="no-referrer"
+                            onerror="this.src='https://placehold.co/400x400/131c33/93c5fd?text=YOUR+PHOTO'"
+                            alt="Student ID Portrait"
+                            class="w-full h-full object-cover rounded-xl bg-[#0d1528]"
+                          />
+                        </div>
+                        <!-- Realistic Smart-Card Metallic Chip Badge -->
+                        <div class="absolute -left-3 bottom-3 w-8 h-6 rounded-md bg-gradient-to-br from-amber-200 via-amber-300 to-amber-500 border border-amber-100/70 shadow-md flex items-center justify-center opacity-90" title="Smart Delegate Chip">
+                          <div class="w-5 h-3.5 border border-amber-800/40 rounded-[2px] grid grid-cols-2">
+                            <span class="border-r border-amber-800/40"></span>
+                            <span></span>
+                          </div>
+                        </div>
+                        <!-- Verified Delegate Check -->
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl bg-gemini-blue text-white flex items-center justify-center border-2 border-[#0d1426] shadow-md" title="Verified ADV103 Student">
+                          <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Student Name, Course & Realistic ID Number Strip -->
+                    <div class="text-center space-y-1.5 relative z-10">
+                      <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-sky-300">Student Name</p>
+                      <h2 id="id-student-name" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                        John Carlo A. Laguit
+                      </h2>
+                      <p id="id-student-course" class="text-xs font-medium text-slate-200">
+                        BS Information Technology • 3rd Year
+                      </p>
+
+                      <!-- ID Number & Micro Barcode -->
+                      <div class="pt-1.5 flex flex-col items-center gap-1.5">
+                        <span id="id-student-number" class="inline-block px-3.5 py-1 rounded-lg bg-[#060a14]/90 border border-sky-400/30 font-mono text-xs font-semibold text-sky-200 tracking-wider">
+                          ID: 59847349
+                        </span>
+                        <div class="w-40 h-2.5 id-barcode opacity-75 rounded-[2px]"></div>
+                      </div>
+                    </div>
+
+                    <!-- Flip Hint Footer -->
+                    <div class="pt-2.5 border-t border-sky-400/20 flex items-center justify-between text-[11px] text-slate-300 relative z-10">
+                      <span class="flex items-center gap-1.5 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Valid AY 2025–2026
+                      </span>
+                      <span class="text-sky-300 font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition">
+                        <span>Flip for Bio</span>
+                        <i class="fa-solid fa-rotate text-[10px]"></i>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- ===================================================== -->
+                  <!-- BACK OF ID: REALISTIC PVC BACK + DESCRIPTION / BIO    -->
+                  <!-- ===================================================== -->
+                  <div class="id-face id-face-back gemini-border-glow id-pvc-pattern flex flex-col justify-between">
+                    <div class="id-holo-sheen absolute inset-0"></div>
+
+                    <!-- Top Slot Punch & Realistic Magnetic Stripe -->
+                    <div class="relative z-10 pt-5">
+                      <div class="w-16 h-3 mx-auto rounded-full bg-[#050811] border border-slate-500/70 mb-3 shadow-inner"></div>
+                      <!-- Realistic Dark Magnetic Stripe -->
+                      <div class="w-full h-9 bg-gradient-to-r from-[#04060c] via-[#0f172a] to-[#04060c] border-y border-slate-700/80 shadow-inner"></div>
+                    </div>
+
+                    <!-- Student Description / Bio Box -->
+                    <div class="px-5 my-2 space-y-3 text-left relative z-10 flex-1 flex flex-col justify-center">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
+                          Delegate Bio &amp; Description
+                        </span>
+                        <span class="text-[10px] font-mono text-purple-300">CET • ADV103</span>
+                      </div>
+
+                      <div class="p-3.5 rounded-xl bg-[#070c18]/90 border border-sky-400/25 shadow-inner">
+                        <p id="id-student-description" class="text-xs sm:text-[13px] text-slate-100 leading-relaxed">
+                          John Carlo A. Laguit is a 3rd-year BSIT student from Holy Cross of Davao College joining the ADV103 educational tour to connect classroom lessons with real-world industry operations. By observing live enterprise infrastructure, software workflows, and how systems scale in practice, he aims to adapt quickly and bring practical technical insights back to campus.
+                        </p>
+                      </div>
+
+                      <!-- Metadata Grid -->
+                      <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-[#0b1326]/90 border border-gemini-border">
+                          <span class="block text-[10px] font-mono text-slate-300">COLLEGE</span>
+                          <span class="font-semibold text-white">CET</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#0b1326]/90 border border-gemini-border">
+                          <span class="block text-[10px] font-mono text-slate-300">SECTION</span>
+                          <span id="id-student-section" class="font-semibold text-sky-300">BSIT - 3A</span>
+                        </div>
+                      </div>
+
+                      <!-- Signature Strip & Verification -->
+                      <div class="p-2.5 rounded-xl bg-[#060a14]/90 border border-gemini-border flex items-center justify-between">
+                        <div>
+                          <p class="text-[9.5px] font-mono text-slate-300">AUTHORIZED SIGNATURE / VERIFIED</p>
+                          <p class="text-[11px] font-mono text-emerald-400 font-semibold">ADV103 TOUR PASS • ACTIVE</p>
+                        </div>
+                        <i class="fa-solid fa-qrcode text-2xl text-sky-300"></i>
+                      </div>
+                    </div>
+
+                    <!-- Flip Back Prompt -->
+                    <div class="px-5 pb-5 pt-2.5 border-t border-sky-400/20 flex items-center justify-between text-[11px] text-slate-300 relative z-10">
+                      <span>Click card to flip back</span>
+                      <span class="text-purple-300 font-semibold inline-flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                        <span>Front ID</span>
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: EDUCATIONAL TOUR JOURNAL ENTRIES (4 ENTRIES)               -->
+  <!-- ===================================================================== -->
+  <section id="journals" class="relative z-10 py-16 sm:py-20 border-t border-gemini-border/70 journal-water-bg overflow-hidden">
+    <!-- Soft Blurry Water Caustic Overlay -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 backdrop-blur-xl bg-[#061224]/45">
+      <div class="absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-cyan-400/15 blur-3xl animate-pulse"></div>
+      <div class="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-500/15 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-300">01 // Reflective Documentation</span>
+          <h2 style="font-family: 'Space Grotesk', sans-serif;" class="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-1">
+            Educational Tour Journals
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+            Key observations, technical takeaways, and reflections from each stop of the ADV103 educational tour.
+          </p>
+        </div>
+      </div>
+
+      <div id="journals-container" class="space-y-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: EDUCATIONAL TOUR PICTURES / 5 ALBUMS                       -->
+  <!-- ===================================================================== -->
+  <section id="gallery" class="relative z-10 py-16 sm:py-20 border-t border-gemini-border/70 albums-sky-bg overflow-hidden">
+    <!-- Subtle Atmospheric Sky Glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 backdrop-blur-md bg-[#06142b]/35">
+      <div class="absolute top-10 right-16 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl"></div>
+      <div class="absolute bottom-8 left-12 w-96 h-96 rounded-full bg-blue-400/15 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-300">02 // Visual Documentation</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Tour Picture Albums</h2>
+          <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+            Organized tour stops and highlights from the ADV103 educational field study.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Themed Tour Albums Centered Grid -->
+      <div id="albums-grid" class="flex flex-wrap justify-center gap-6 [&>*]:w-full [&>*]:md:w-[calc(50%-0.75rem)] [&>*]:lg:w-[calc(33.333333%-1rem)]"></div>
+    </div>
+  </section>
+
+  <!-- Pop-Out Album Modal (Card Design Inside + Small Right-End Add Photo Card) -->
+  <div
+    id="album-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+    onclick="closeAlbumModal(event)"
+  >
+    <div
+      id="album-modal-dialog"
+      class="animate-album-pop relative max-w-6xl w-full max-h-[88vh] rounded-3xl bg-[#0b1326]/95 border border-sky-400/35 shadow-2xl flex flex-col overflow-hidden"
+      onclick="event.stopPropagation()"
+    >
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 border-b border-gemini-border/80 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="active-album-icon-box" class="w-11 h-11 rounded-2xl flex items-center justify-center text-lg shadow-md shrink-0"></div>
+          <div class="min-w-0">
+            <span id="active-album-time" class="text-xs font-mono uppercase tracking-wider text-sky-300 block truncate"></span>
+            <h3 id="active-album-title" class="text-lg sm:text-2xl font-bold text-white truncate"></h3>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeAlbumModal()"
+          aria-label="Close album"
+          class="w-10 h-10 rounded-xl bg-gemini-card hover:bg-red-500/25 text-slate-200 hover:text-white border border-gemini-border flex items-center justify-center transition cursor-pointer shrink-0"
+        >
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Card-Grid Pictures Inside Opened Album -->
+      <div class="p-5 sm:p-7 overflow-y-auto flex-1">
+        <div id="album-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: CERTIFICATES & CREDENTIALS (SINGLE CERTIFICATE SLOT)        -->
+  <!-- ===================================================================== -->
+  <section id="certificates" class="relative z-10 py-16 sm:py-20 border-t border-gemini-border/70 bg-[#080e1d]/55 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="mb-12">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-purple-300">03 // Official Credential</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Tour Certificate</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+            Official certificate earned for completing the ADV103 Educational Tour.
+          </p>
+        </div>
+      </div>
+
+      <!-- Single Centered Certificate Container -->
+      <div id="certificates-grid" class="max-w-2xl mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (VERCEL DEPLOYMENT READY)                                      -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-gemini-border/80 py-10 bg-[#050811]/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-sparkles text-sky-300"></i>
+        <span>
+          <strong class="text-white">ADV103 Individual Online Portfolio</strong> • College of Engineering and Technology
+        </span>
+      </div>
+      <div class="font-mono text-xs text-slate-400">
+        John Carlo A. Laguit • Holy Cross of Davao College
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX PREVIEW MODAL (FOR CERTIFICATES & GALLERY PHOTOS)            -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+    <div id="lightbox-dialog" class="animate-album-pop relative max-w-4xl w-full bg-gemini-surface border border-gemini-border rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-gemini-border">
+        <div>
+          <span id="lightbox-badge" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-gemini-blue/20 text-gemini-sky">PREVIEW</span>
+          <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-white mt-1">Attachment Title</h3>
+        </div>
+        <button onclick="closeLightbox()" class="w-9 h-9 rounded-xl bg-gemini-card hover:bg-red-500/20 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-[#060912] flex items-center justify-center max-h-[72vh] overflow-auto p-4">
+        <img id="lightbox-img" src="" referrerpolicy="no-referrer" alt="Full Preview" class="max-h-[66vh] w-auto rounded-xl object-contain shadow-lg" />
+      </div>
+      <div class="px-5 py-3.5 bg-gemini-surface border-t border-gemini-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+        <p id="lightbox-caption">Caption details</p>
+        <span id="lightbox-date" class="font-mono text-gemini-sky">Date</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ATTACHMENT MANAGER MODAL (LIVE PREVIEW & EXPORT CODE HELPER)          -->
+  <!-- ===================================================================== -->
+  <div id="attachment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="closeAttachmentModal(event)">
+    <div class="max-w-xl w-full bg-gemini-surface border border-gemini-border rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 border-b border-gemini-border flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gemini-blue/20 text-gemini-sky flex items-center justify-center">
+            <i class="fa-solid fa-sliders text-sm"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Portfolio Editor &amp; Attachments</h3>
+            <p class="text-[11px] text-slate-400">Preview changes locally in your browser</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAttachmentModal()" class="w-9 h-9 rounded-xl bg-gemini-card hover:bg-red-500/20 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="grid grid-cols-4 border-b border-gemini-border bg-[#080c17] text-xs font-medium shrink-0">
+        <button type="button" id="tab-btn-id" onclick="switchAttachTab('id')" class="attach-tab py-3 text-gemini-sky border-b-2 border-gemini-blue font-semibold cursor-pointer">
+          ID Card
+        </button>
+        <button type="button" id="tab-btn-certificate" onclick="switchAttachTab('certificate')" class="attach-tab py-3 text-slate-400 hover:text-white cursor-pointer">
+          Certificate
+        </button>
+        <button type="button" id="tab-btn-photo" onclick="switchAttachTab('photo')" class="attach-tab py-3 text-slate-400 hover:text-white cursor-pointer">
+          Album Photo
+        </button>
+        <button type="button" id="tab-btn-journal" onclick="switchAttachTab('journal')" class="attach-tab py-3 text-slate-400 hover:text-white cursor-pointer">
+          Journal
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <!-- TAB 1: EDIT ID CARD FRONT & BACK -->
+        <form id="form-id" onsubmit="saveIdProfile(event)" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Student Name</label>
+              <input type="text" id="input-id-name" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">ID Number</label>
+              <input type="text" id="input-id-number" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Program &amp; Year</label>
+            <input type="text" id="input-id-course" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Back of ID Description / Bio</label>
+            <textarea id="input-id-desc" rows="4" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">ID Portrait Photo (Optional)</label>
+            <input type="file" id="input-id-file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-gemini-blue/20 file:text-gemini-sky cursor-pointer" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gemini-blue to-gemini-indigo text-white font-semibold cursor-pointer">
+            Save ID Card Details
+          </button>
+        </form>
+
+        <!-- TAB 2: ADD / SET CERTIFICATE -->
+        <form id="form-certificate" onsubmit="addCertificateItem(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Certificate Title</label>
+            <input type="text" id="input-cert-title" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="e.g., ADV103 Educational Tour Certificate" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Issuing Organization</label>
+              <input type="text" id="input-cert-issuer" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="e.g., College of Engineering and Technology" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Date Issued</label>
+              <input type="text" id="input-cert-date" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="e.g., December 2026" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Attach Certificate Image</label>
+            <input type="file" id="input-cert-file" accept="image/*" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-purple-500/20 file:text-purple-300 cursor-pointer" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gemini-indigo to-gemini-purple text-white font-semibold cursor-pointer">
+            Save Certificate
+          </button>
+        </form>
+
+        <!-- TAB 3: ADD PICTURE & CAPTION TO ALBUM -->
+        <form id="form-photo" onsubmit="addPhotoItem(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Target Tour Album</label>
+            <select id="input-photo-album" class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white">
+              <option value="0">ActiveSystems Software, Inc. (9:00am to 11:30am)</option>
+              <option value="1">Buffet101 (12:00nn to 1:30pm)</option>
+              <option value="2">Jairosoft, Inc. (2:00pm to 3:00pm)</option>
+              <option value="3">Davao City Central Communication &amp; Emergency Response Center (3:30pm to 4:00pm)</option>
+              <option value="4">Public Safety &amp; Security Office (PSSO) (4:00pm to 5:00pm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Picture Caption</label>
+            <input type="text" id="input-photo-title" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="Write a short caption below the picture..." />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Attach Tour Picture</label>
+            <input type="file" id="input-photo-file" accept="image/*" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-gemini-blue/20 file:text-gemini-sky cursor-pointer" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gemini-blue to-gemini-indigo text-white font-semibold cursor-pointer">
+            Add Picture &amp; Caption to Album
+          </button>
+        </form>
+
+        <!-- TAB 4: ADD JOURNAL -->
+        <form id="form-journal" onsubmit="addJournalItem(event)" class="hidden space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Entry Label</label>
+              <input type="text" id="input-journal-day" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="e.g., Entry #5" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Time / Location</label>
+              <input type="text" id="input-journal-meta" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="e.g., 5:00pm • Tour Wrap-up" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Journal Headline</label>
+            <input type="text" id="input-journal-title" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="e.g., Company or Site Name" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Journal Reflection</label>
+            <textarea id="input-journal-content" rows="4" required class="w-full px-3.5 py-2 rounded-xl bg-[#080c17] border border-gemini-border text-white" placeholder="Write what you learned, observed, and experienced..."></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gemini-blue to-gemini-purple text-white font-semibold cursor-pointer">
+            Publish Journal Entry
+          </button>
+        </form>
+
+        <!-- Deployment Tip Banner -->
+        <div class="p-3.5 rounded-xl bg-[#080c17] border border-gemini-border/80 text-[11px] text-slate-300 leading-relaxed space-y-2.5">
+          <div>
+            <strong class="text-gemini-sky">Make Attachments Visible on Vercel for Everyone:</strong>
+            Browser uploads alone stay in your own browser. To make every visitor on your Vercel link see your ID photo, album pics, captions, and certificate:
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-400">
+            <li>Save your images in an <code class="text-white">assets/</code> folder next to <code class="text-white">index.html</code> using the suggested filenames below.</li>
+            <li>Click <strong class="text-white">Generate Vercel Data Snippet</strong> and paste it over <code class="text-white">DEFAULT_PORTFOLIO_DATA</code> in <code class="text-white">index.html</code>, then push to GitHub/Vercel.</li>
+          </ol>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="button"
+              onclick="generateVercelExportSnippet()"
+              class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-gemini-blue to-gemini-indigo text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-code"></i>
+              <span>Generate Vercel Data Snippet</span>
+            </button>
+            <button
+              type="button"
+              onclick="copyVercelExportSnippet()"
+              class="px-3 py-1.5 rounded-lg bg-gemini-card hover:bg-slate-700 text-sky-200 border border-sky-400/35 font-medium text-xs cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-copy"></i>
+              <span>Copy Snippet</span>
+            </button>
+          </div>
+          <textarea
+            id="vercel-export-output"
+            rows="6"
+            readonly
+            placeholder="Click 'Generate Vercel Data Snippet' after attaching your ID photo, album pictures, captions, or certificate..."
+            class="w-full p-2.5 rounded-xl bg-[#050811] border border-gemini-border text-[11px] font-mono text-emerald-300 leading-relaxed focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-gemini-card border border-gemini-blue/50 text-white text-xs sm:text-sm shadow-xl">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-message">Updated successfully!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO DATA CONFIGURATION & INTERACTIVE LOGIC                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /*
+     * HOW TO MAKE YOUR ATTACHED PHOTOS PERMANENT ON VERCEL:
+     * 1. Put your image files inside a folder named `assets/` next to `index.html`:
+     *      assets/id-photo.jpg
+     *      assets/certificate.jpg
+     *      assets/activesystems-1.jpg, assets/activesystems-2.jpg
+     *      assets/buffet101-1.jpg, assets/buffet101-2.jpg
+     *      assets/jairosoft-1.jpg, assets/jairosoft-2.jpg
+     *      assets/emergency-1.jpg, assets/emergency-2.jpg
+     *      assets/psso-1.jpg, assets/psso-2.jpg
+     * 2. Replace the `https://placehold.co/...` links below with `./assets/your-filename.jpg`.
+     * 3. Push `index.html` and the `assets/` folder to GitHub & Vercel so every visitor sees your photos!
+     */
+    const DEFAULT_PORTFOLIO_DATA = {
+      student: {
+        school: "College of Engineering and Technology",
+        name: "John Carlo A. Laguit",
+        course: "BS Information Technology • 3rd Year",
+        idNumber: "ID: 59847349",
+        section: "BSIT - 3A",
+        photo: "https://i.postimg.cc/8PSfNcc8/10da2c08-d915-491c-a884-3ab16c0fa415.jpg",
+        description:
+          "John Carlo A. Laguit is a 3rd-year BSIT student from Holy Cross of Davao College joining the ADV103 educational tour to connect classroom lessons with real-world industry operations. By observing live enterprise infrastructure, software workflows, and how systems scale in practice, he aims to adapt quickly and bring practical technical insights back to campus."
+      },
+
+      journals: [
+        {
+          day: "Entry #1",
+          dateLocation: "9:00am to 11:30am",
+          title: "ActiveSystems Software, Inc.",
+          content:
+            "As technology evolves rapidly, businesses are shifting from manual tasks to automated software applications. This company started by building basic inventory management systems, then expanded to offer complete business management solutions for pharmacies and other enterprises. During our visit, one of their full-stack developers shared an important takeaway: even with AI on our side, we must still master the fundamentals of building a system. We need to truly understand our work instead of relying completely on AI. After all, AI is just a tool—as humans, we hold the real knowledge of what to create, what to do, and what to control.",
+          takeaways: ["TechEvolution", "SoftwareDevelopment", "AIvsHuman"]
+        },
+        {
+          day: "Entry #2",
+          dateLocation: "2:00pm to 3:00pm",
+          title: "Jairosoft, Inc.",
+          content:
+            "Before our main discussion, the team gave us a tour of their building, where each floor features different amenities like a pantry and dedicated computers for interns and trainees. The workspace feels very cozy, and the company operates on a hybrid setup where employees split their time between working from home and onsite. As for my takeaways, my learnings from this visit echoed what we heard at the previous company. The staff emphasized that AI is simply a companion tool. While it is very useful, developers are still fully responsible for the final output when writing a program. Because of this, it is important not just to use AI, but to understand how it works so we can apply it effectively to our own projects.",
+          takeaways: ["HybridWork", "AICompanion", "SmartCoding"]
+        },
+        {
+          day: "Entry #3",
+          dateLocation: "3:30pm to 4:00pm",
+          title: "Davao City Central Communication & Emergency Response Center",
+          content:
+            "They started by introducing themselves and giving us a tour of their facilities, carefully explaining the purpose of every area. We learned that their team operates 24 hours a day with two days off, though they must report back to work during major emergencies to ensure there are enough responders to help. They also showed us their different departments—including emergency response and search and rescue—along with the dedicated hotline that allows the public to call for immediate assistance. Finally, the staff shared stories from their real-life experiences, which made the whole visit very engaging and enjoyable to listen to.",
+          takeaways: ["EmergencyResponse", "SearchAndRescue", "CommunityHeroes"]
+        },
+        {
+          day: "Entry #4",
+          dateLocation: "4:00pm to 5:00pm",
+          title: "Public Safety & Security Office (PSSO)",
+          content:
+            "During our visit to the PSSO building, we started in the conference room where we watched informative videos about public safety, including a specific example on the proper rules for flying drones in public areas. Afterward, we toured their CCTV monitoring room and got to see live security footage in action.",
+          takeaways: ["PublicSafety", "PSSO", "SafetyFirst"]
+        }
+      ],
+
+      albums: [
+        {
+          id: "activesystems",
+          title: "ActiveSystems Software, Inc.",
+          timeSlot: "9:00am to 11:30am",
+          theme: "blue",
+          icon: "fa-code",
+          accentTag: "Enterprise Systems & Core Dev",
+          photos: [
+            {
+              title: "Capturing memorable moments and real-world software insights from our morning visit at ActiveSystems Software, Inc.",
+              image: "https://i.postimg.cc/fbhxPC9G/a7b2e819-904f-4be3-ad07-ecd16f726702.jpg"
+            },
+            {
+              title: "Developer talk on mastering core system fundamentals and building scalable business applications",
+              image: "https://i.postimg.cc/9Q9d1KD2/0c79f7ad-767e-4b9c-803d-cea1f9e4c3a3.jpg"
+            },
+            {
+              title: "Group highlight and industry immersion takeaways with the ActiveSystems Software, Inc. team",
+              image: "https://i.postimg.cc/MpB7tNnK/910d9718-669c-45f0-9875-8b81b2c44e25.jpg"
+            },
+            {
+              title: "Exploring enterprise software development workflows and real-world system engineering at ActiveSystems Software, Inc.",
+              image: "https://i.postimg.cc/0Nqp4nS1/02883826-0f46-413d-b33e-e3e3c57a5fbb.jpg"
+            }
+          ]
+        },
+        {
+          id: "buffet101",
+          title: "Buffet101",
+          timeSlot: "12:00nn to 1:30pm",
+          theme: "amber",
+          icon: "fa-utensils",
+          accentTag: "Midday Lunch & Batch Recharge",
+          photos: [
+            {
+              title: "Sharing a hearty lunch break with classmates at Buffet101 during our midday tour stop",
+              image: "https://i.postimg.cc/j2sT3pxk/9ee15ec3-89db-465c-b26e-e3638aa9ab5e.jpg"
+            },
+            {
+              title: "Recharging and capturing fun group moments at Buffet101 before heading to our afternoon company immersions",
+              image: "https://i.postimg.cc/W3mjnNvJ/ef01c444-df9c-4d21-984d-ff96f0942fcf.jpg"
+            }
+          ]
+        },
+        {
+          id: "jairosoft",
+          title: "Jairosoft, Inc.",
+          timeSlot: "2:00pm to 3:00pm",
+          theme: "purple",
+          icon: "fa-laptop-code",
+          accentTag: "Hybrid Workspace & Trainee Floors",
+          photos: [
+            {
+              title: "Insightful developer session on utilizing AI as a coding companion while staying accountable for clean software output",
+              image: "https://i.postimg.cc/jqWBtq9h/1041fd73-c075-4a72-92fc-170f61baea40.jpg"
+            },
+            {
+              title: "Exploring Jairosoft, Inc.’s modern hybrid workspace, trainee workstations, and floor amenities",
+              image: "https://i.postimg.cc/9X4sCXSp/caadbe16-9b29-485d-a2c4-b29176b423f0.jpg"
+            },
+            {
+              title: "Observing collaborative engineering culture and agile workflows inside Jairosoft, Inc.",
+              image: "https://i.postimg.cc/WpDxTpKm/29dff5ba-a1c7-484d-b24a-f859f6c7212f.jpg"
+            },
+            {
+              title: "Capturing our group immersion highlights with the Jairosoft, Inc. team",
+              image: "https://i.postimg.cc/2jqgrjJb/df2ed240-b7d8-4db7-9faa-9bd95124c5f5.jpg"
+            }
+          ]
+        },
+        {
+          id: "emergency-center",
+          title: "Davao City Central Communication & Emergency Response Center",
+          timeSlot: "3:30pm to 4:00pm",
+          theme: "rose",
+          icon: "fa-shield-halved",
+          accentTag: "24/7 Dispatch & Search and Rescue",
+          photos: [
+            {
+              title: "Touring the 24/7 Davao City Central Communication & Emergency Response Center and learning how real-time emergency dispatches operate",
+              image: "https://i.postimg.cc/vZDVSjD6/4a2715c1-9a62-4692-abcb-78bb4f462476.jpg"
+            },
+            {
+              title: "Observing the central hotline operations and coordinated emergency response units in action",
+              image: "https://i.postimg.cc/6pTv1ST6/2ccba430-6db2-4317-a493-eb36213350f4.jpg"
+            },
+            {
+              title: "Listening to first-hand field stories and search-and-rescue protocols from Davao City’s dedicated responders",
+              image: "https://i.postimg.cc/DwDXVgbv/989e0131-a170-465b-8e1f-609a1a14a270.jpg"
+            },
+            {
+              title: "Group highlight at the Davao City Central Communication & Emergency Response Center during our afternoon field study",
+              image: "https://i.postimg.cc/Sx5M0rzN/b318ef21-9e81-449b-a248-d5071335bd55.jpg"
+            }
+          ]
+        },
+        {
+          id: "psso",
+          title: "Public Safety & Security Office (PSSO)",
+          timeSlot: "4:00pm to 5:00pm",
+          theme: "emerald",
+          icon: "fa-video",
+          accentTag: "Drone Rules & Live CCTV Monitoring",
+          photos: [
+            {
+              title: "Conference room orientation on public safety protocols and proper regulations for flying drones in public areas at PSSO",
+              image: "https://i.postimg.cc/TPVYkqjw/2010c39a-af86-4fb8-9b2e-55e5a0264e3d.jpg"
+            },
+            {
+              title: "Observing real-time citywide surveillance feeds inside the PSSO CCTV monitoring operations room",
+              image: "https://i.postimg.cc/cJR4DM7K/329c3b12-5266-4069-9f2e-d3a25fff6d0e.jpg"
+            },
+            {
+              title: "Wrapping up our final educational tour immersion stop at the Public Safety & Security Office (PSSO)",
+              image: "https://i.postimg.cc/s2YDn9Pr/34b356e8-5d6c-452e-acee-75c3d287a1e6.jpg"
+            }
+          ]
+        }
+      ],
+
+      certificate: {
+        title: "ADV103 Educational Tour Certificate",
+        issuer: "College of Engineering and Technology",
+        date: "ADV103 Tour",
+        image: "./assets/certificate.jpg"
+      }
+    };
+
+    const ALBUM_THEME_STYLES = {
+      blue: {
+        cardBg: "from-[#0d1d3d] via-[#0e1830] to-[#091122]",
+        border: "border-blue-400/40 hover:border-blue-400",
+        neonHover: "hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_0_28px_rgba(59,130,246,0.55)]",
+        badge: "bg-blue-500/20 text-blue-200 border-blue-400/35",
+        iconBg: "bg-blue-500/20 text-blue-300 border border-blue-400/35",
+        accentText: "text-blue-300",
+        decorIcon: "fa-microchip"
+      },
+      amber: {
+        cardBg: "from-[#2e1b08] via-[#1c1510] to-[#0c0d16]",
+        border: "border-amber-400/40 hover:border-amber-400",
+        neonHover: "hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_0_28px_rgba(251,191,36,0.55)]",
+        badge: "bg-amber-500/20 text-amber-200 border-amber-400/35",
+        iconBg: "bg-amber-500/20 text-amber-300 border border-amber-400/35",
+        accentText: "text-amber-300",
+        decorIcon: "fa-mug-hot"
+      },
+      purple: {
+        cardBg: "from-[#251142] via-[#15122b] to-[#0b0d1c]",
+        border: "border-purple-400/40 hover:border-purple-400",
+        neonHover: "hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_0_28px_rgba(168,85,247,0.58)]",
+        badge: "bg-purple-500/20 text-purple-200 border-purple-400/35",
+        iconBg: "bg-purple-500/20 text-purple-300 border border-purple-400/35",
+        accentText: "text-purple-300",
+        decorIcon: "fa-code-branch"
+      },
+      rose: {
+        cardBg: "from-[#380e1d] via-[#1e101c] to-[#0c0b16]",
+        border: "border-rose-400/40 hover:border-rose-400",
+        neonHover: "hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_0_28px_rgba(244,63,94,0.58)]",
+        badge: "bg-rose-500/20 text-rose-200 border-rose-400/35",
+        iconBg: "bg-rose-500/20 text-rose-300 border border-rose-400/35",
+        accentText: "text-rose-300",
+        decorIcon: "fa-phone-volume"
+      },
+      emerald: {
+        cardBg: "from-[#0b2e23] via-[#0e1b24] to-[#08101c]",
+        border: "border-emerald-400/40 hover:border-emerald-400",
+        neonHover: "hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_0_28px_rgba(16,185,129,0.55)]",
+        badge: "bg-emerald-500/20 text-emerald-200 border-emerald-400/35",
+        iconBg: "bg-emerald-500/20 text-emerald-300 border border-emerald-400/35",
+        accentText: "text-emerald-300",
+        decorIcon: "fa-eye"
+      }
+    };
+
+    const JOURNAL_CARD_STYLES = [
+      {
+        bg: "from-[#0c1e3e] via-[#101c38] to-[#0b1326]",
+        border: "border-sky-400/45 hover:border-sky-300",
+        neonHover: "hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(56,189,248,0.52)]",
+        badge: "bg-sky-500/25 text-sky-200 border-sky-400/40",
+        titleHover: "group-hover:text-sky-200",
+        bodyText: "text-slate-100",
+        tag: "bg-[#071022]/90 text-sky-200 border-sky-400/30"
+      },
+      {
+        bg: "from-[#251242] via-[#191333] to-[#0e1124]",
+        border: "border-purple-400/45 hover:border-purple-300",
+        neonHover: "hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(168,85,247,0.55)]",
+        badge: "bg-purple-500/25 text-purple-200 border-purple-400/40",
+        titleHover: "group-hover:text-purple-200",
+        bodyText: "text-purple-50",
+        tag: "bg-[#110821]/90 text-purple-200 border-purple-400/30"
+      },
+      {
+        bg: "from-[#361022] via-[#211124] to-[#100e1f]",
+        border: "border-rose-400/45 hover:border-rose-300",
+        neonHover: "hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(244,63,94,0.55)]",
+        badge: "bg-rose-500/25 text-rose-200 border-rose-400/40",
+        titleHover: "group-hover:text-rose-200",
+        bodyText: "text-rose-50",
+        tag: "bg-[#1c0711]/90 text-rose-200 border-rose-400/30"
+      },
+      {
+        bg: "from-[#0a2c24] via-[#0e1e26] to-[#0a1220]",
+        border: "border-emerald-400/45 hover:border-emerald-300",
+        neonHover: "hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(16,185,129,0.52)]",
+        badge: "bg-emerald-500/25 text-emerald-200 border-emerald-400/40",
+        titleHover: "group-hover:text-emerald-200",
+        bodyText: "text-emerald-50",
+        tag: "bg-[#061813]/90 text-emerald-200 border-emerald-400/30"
+      }
+    ];
+
+    function startHeroTypewriter() {
+      const el = document.getElementById("hero-subtitle");
+      if (!el) return;
+      const fullText =
+        "Reflections from software engineering immersions, hybrid workspaces, emergency response operations, and public safety monitoring during the ADV103 educational tour.";
+      let idx = 0;
+      el.textContent = "";
+      // Smooth 1x speed typewriter interval (34ms per character)
+      const timer = setInterval(() => {
+        idx += 1;
+        el.textContent = fullText.slice(0, idx);
+        if (idx >= fullText.length) {
+          clearInterval(timer);
+        }
+      }, 34);
+    }
+
+    // Load saved localStorage preview data if available, safely merging defaults
+    let portfolioState = (() => {
+      const defaults = structuredClone(DEFAULT_PORTFOLIO_DATA);
+      try {
+        const saved = localStorage.getItem("adv103_portfolio_data_v18");
+        if (!saved) return defaults;
+        const parsed = JSON.parse(saved);
+        return {
+          student: { ...defaults.student, ...(parsed.student || {}) },
+          journals: Array.isArray(parsed.journals) && parsed.journals.length ? parsed.journals : defaults.journals,
+          albums: Array.isArray(parsed.albums) && parsed.albums.length === 5 ? parsed.albums : defaults.albums,
+          certificate: parsed.certificate ? { ...defaults.certificate, ...parsed.certificate } : defaults.certificate
+        };
+      } catch (e) {
+        return defaults;
+      }
+    })();
+
+    let activeAlbumIndex = null;
+    let isIdFlipped = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem("adv103_portfolio_data_v18", JSON.stringify(portfolioState));
+      } catch (e) {
+        console.warn("Storage quota exceeded for large images; session preview still active.");
+      }
+    }
+
+      async function saveIdProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById("input-id-name").value.trim();
+      const idNumber = document.getElementById("input-id-number").value.trim();
+      const course = document.getElementById("input-id-course").value.trim();
+      const description = document.getElementById("input-id-desc").value.trim();
+      const fileInput = document.getElementById("input-id-file");
+
+      portfolioState.student.name = name || portfolioState.student.name;
+      portfolioState.student.idNumber = idNumber.startsWith("ID:") ? idNumber : `ID: ${idNumber}`;
+      portfolioState.student.course = course || portfolioState.student.course;
+      portfolioState.student.description = description || portfolioState.student.description;
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const chosenFile = fileInput.files[0];
+        portfolioState.student.photo = await readFileAsDataURL(chosenFile);
+        portfolioState.student.assetPath = `./assets/id-photo${getFileExtension(chosenFile.name)}`;
+      }
+
+      saveState();
+      renderAll();
+      closeAttachmentModal();
+      showToast("ID Card details updated!");
+    }
+
+    async function addCertificateItem(e) {
+      e.preventDefault();
+      const title = document.getElementById("input-cert-title").value.trim();
+      const issuer = document.getElementById("input-cert-issuer").value.trim();
+      const date = document.getElementById("input-cert-date").value.trim();
+      const fileInput = document.getElementById("input-cert-file");
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const chosenFile = fileInput.files[0];
+        const image = await readFileAsDataURL(chosenFile);
+        portfolioState.certificate = {
+          title: title || "ADV103 Educational Tour Certificate",
+          issuer: issuer || "College of Engineering and Technology",
+          date: date || "ADV103 Tour",
+          image,
+          assetPath: `./assets/certificate${getFileExtension(chosenFile.name)}`
+        };
+        saveState();
+        renderAll();
+        e.target.reset();
+        closeAttachmentModal();
+        showToast("Tour certificate updated!");
+      }
+    }
+
+    async function addPhotoItem(e) {
+      e.preventDefault();
+      const albumIdx = Number(document.getElementById("input-photo-album").value) || 0;
+      const title = document.getElementById("input-photo-title").value.trim();
+      const fileInput = document.getElementById("input-photo-file");
+
+      if (fileInput.files && fileInput.files[0]) {
+        const chosenFile = fileInput.files[0];
+        const image = await readFileAsDataURL(chosenFile);
+        const album = portfolioState.albums[albumIdx];
+        if (!album) return;
+        const photoIndex = album.photos.length + 1;
+        album.photos.push({
+          title,
+          image,
+          assetPath: `./assets/${album.id}-${photoIndex}${getFileExtension(chosenFile.name)}`
+        });
+        saveState();
+        renderAll();
+        openAlbum(albumIdx);
+        e.target.reset();
+        closeAttachmentModal();
+        showToast("Picture & caption added to album!");
+      }
+    }
+
+    function getFileExtension(filename) {
+      const match = String(filename || "").match(/\.[a-zA-Z0-9]+$/);
+      return match ? match[0].toLowerCase() : ".jpg";
+    }
+
+    function buildVercelExportData() {
+      const exportData = structuredClone(portfolioState);
+      exportData.student.photo =
+        exportData.student.assetPath ||
+        (exportData.student.photo && exportData.student.photo.startsWith("./assets/")
+          ? exportData.student.photo
+          : "./assets/id-photo.jpg");
+      delete exportData.student.assetPath;
+
+      if (exportData.certificate) {
+        exportData.certificate.image =
+          exportData.certificate.assetPath ||
+          (exportData.certificate.image && exportData.certificate.image.startsWith("./assets/")
+            ? exportData.certificate.image
+            : "./assets/certificate.jpg");
+        delete exportData.certificate.assetPath;
+      }
+
+      exportData.albums = (exportData.albums || []).map((album) => ({
+        ...album,
+        photos: (album.photos || []).map((photo, idx) => {
+          const cleanPhoto = {
+            title: photo.title,
+            image:
+              photo.assetPath ||
+              (photo.image && photo.image.startsWith("./assets/")
+                ? photo.image
+                : `./assets/${album.id}-${idx + 1}.jpg`)
+          };
+          return cleanPhoto;
+        })
+      }));
+
+      return `const DEFAULT_PORTFOLIO_DATA = ${JSON.stringify(exportData, null, 2)};`;
+    }
+
+    function generateVercelExportSnippet() {
+      const outputEl = document.getElementById("vercel-export-output");
+      if (!outputEl) return;
+      outputEl.value = buildVercelExportData();
+      showToast("Vercel data snippet generated!");
+    }
+
+    function copyVercelExportSnippet() {
+      const outputEl = document.getElementById("vercel-export-output");
+      if (!outputEl) return;
+      if (!outputEl.value.trim()) {
+        outputEl.value = buildVercelExportData();
+      }
+      outputEl.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied DEFAULT_PORTFOLIO_DATA snippet!");
+      } catch (err) {
+        showToast("Select and copy the snippet box manually.");
+      }
+    }
+
+    function toggleIdFlip() {
+      isIdFlipped = !isIdFlipped;
+      const flipInner = document.getElementById("id-flip-inner");
+      if (flipInner) {
+        flipInner.classList.toggle("is-flipped", isIdFlipped);
+      }
+    }
+
+    function initSmoothLanyardPhysics() {
+      const pendulum = document.getElementById("lanyard-pendulum");
+      const container = document.getElementById("id-card-container");
+      const tiltWrapper = document.getElementById("id-tilt-wrapper");
+      if (!pendulum || !container || !tiltWrapper) return;
+
+      let targetTiltX = 0;
+      let targetTiltY = 0;
+      let currentTiltX = 0;
+      let currentTiltY = 0;
+
+      let targetSwing = 0;
+      let currentSwing = 0;
+      let swingVelocity = 0;
+
+      let isHovered = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragMoved = false;
+
+      container.addEventListener("pointermove", (e) => {
+        const rect = container.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+        targetTiltX = -normY * 9;
+        targetTiltY = normX * 11;
+
+        if (isDragging) {
+          const deltaX = e.clientX - dragStartX;
+          if (Math.abs(deltaX) > 6) dragMoved = true;
+          targetSwing = Math.max(-14, Math.min(14, deltaX * 0.08));
+        } else {
+          targetSwing = normX * 2.4;
+        }
+      });
+
+      container.addEventListener("pointerenter", () => {
+        isHovered = true;
+      });
+
+      container.addEventListener("pointerleave", () => {
+        isHovered = false;
+        isDragging = false;
+        targetTiltX = 0;
+        targetTiltY = 0;
+        targetSwing = 0;
+      });
+
+      container.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (isDragging) {
+          isDragging = false;
+          targetSwing = 0;
+        }
+      });
+
+      container.addEventListener("click", () => {
+        if (!dragMoved) {
+          toggleIdFlip();
+          swingVelocity += isIdFlipped ? 0.45 : -0.45;
+        }
+        dragMoved = false;
+      });
+
+      container.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleIdFlip();
+        }
+      });
+
+      function animatePhysics(time) {
+        const ambientSway = isHovered || isDragging ? 0 : Math.sin(time * 0.0014) * 1.45;
+        const desiredSwing = targetSwing + ambientSway;
+
+        const stiffness = 0.045;
+        const damping = 0.86;
+        const force = (desiredSwing - currentSwing) * stiffness;
+        swingVelocity = (swingVelocity + force) * damping;
+        currentSwing += swingVelocity;
+
+        currentTiltX += (targetTiltX - currentTiltX) * 0.1;
+        currentTiltY += (targetTiltY - currentTiltY) * 0.1;
+
+        pendulum.style.transform = `rotate(${currentSwing.toFixed(3)}deg)`;
+        tiltWrapper.style.transform = `rotateX(${currentTiltX.toFixed(3)}deg) rotateY(${currentTiltY.toFixed(3)}deg)`;
+
+        requestAnimationFrame(animatePhysics);
+      }
+
+      requestAnimationFrame(animatePhysics);
+    }
+
+    // =========================================================================
+    // RENDER PORTFOLIO SECTIONS
+    // =========================================================================
+    function renderAll() {
+      renderStudentId();
+      renderJournals();
+      renderAlbums();
+      if (activeAlbumIndex !== null) {
+        renderActiveAlbum(activeAlbumIndex);
+      }
+      renderCertificate();
+      updateStats();
+    }
+
+    function renderStudentId() {
+      const s = portfolioState.student;
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+
+      setText("id-school-label", s.school || "College of Engineering and Technology");
+      setText("id-student-name", s.name);
+      setText("id-student-course", s.course);
+      setText("id-student-number", s.idNumber);
+      setText("id-student-section", s.section || "BSIT - 3A");
+      setText("id-student-description", s.description);
+
+      const photoEl = document.getElementById("id-student-photo");
+      if (photoEl) photoEl.src = s.photo;
+
+      setVal("input-id-name", s.name);
+      setVal("input-id-course", s.course);
+      setVal("input-id-number", s.idNumber);
+      setVal("input-id-desc", s.description);
+    }
+
+    function renderJournals() {
+      const container = document.getElementById("journals-container");
+      if (!container) return;
+      const journals = Array.isArray(portfolioState.journals) ? portfolioState.journals : [];
+      container.innerHTML = journals
+        .map((entry, index) => {
+          const jStyle = JOURNAL_CARD_STYLES[index % JOURNAL_CARD_STYLES.length];
+          return `
+          <article class="group relative p-6 sm:p-8 rounded-2xl bg-gradient-to-br ${jStyle.bg} backdrop-blur-md border ${jStyle.border} ${jStyle.neonHover} transition-all duration-300 ease-out shadow-xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-white/15">
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg ${jStyle.badge} border font-mono text-xs font-bold">
+                  ${escapeHtml(entry.day)}
+                </span>
+                <span class="text-xs font-mono text-slate-200">
+                  <i class="fa-solid fa-clock text-sky-300 mr-1"></i>
+                  ${escapeHtml(entry.dateLocation)}
+                </span>
+              </div>
+              <span class="text-xs font-mono text-slate-300">Entry #0${index + 1}</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-4 ${jStyle.titleHover} transition">
+              ${escapeHtml(entry.title)}
+            </h3>
+
+            <p class="${jStyle.bodyText} text-sm sm:text-base leading-relaxed mt-3">
+              ${escapeHtml(entry.content)}
+            </p>
+
+            ${
+              entry.takeaways && entry.takeaways.length
+                ? `<div class="flex flex-wrap gap-2 mt-5">
+                    ${entry.takeaways
+                      .map(
+                        (tag) =>
+                          `<span class="px-2.5 py-1 rounded-md text-xs font-mono ${jStyle.tag} border">#${escapeHtml(tag.replace(/^#+/, ""))}</span>`
+                      )
+                      .join("")}
+                   </div>`
+                : ""
+            }
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    function renderAlbums() {
+      const grid = document.getElementById("albums-grid");
+      const albums = Array.isArray(portfolioState.albums) ? portfolioState.albums : [];
+
+      grid.innerHTML = albums
+        .map((album, idx) => {
+          const style = ALBUM_THEME_STYLES[album.theme] || ALBUM_THEME_STYLES.blue;
+          const coverImg = (album.photos && album.photos[0] && album.photos[0].image) || "https://placehold.co/800x560/0f1629/93c5fd?text=ALBUM+COVER";
+          const isSelected = activeAlbumIndex === idx;
+
+          return `
+            <div
+              onclick="openAlbum(${idx})"
+              class="group relative rounded-2xl bg-gradient-to-br ${style.cardBg} border ${style.border} ${style.neonHover} ${isSelected ? "ring-2 ring-white/80" : ""} overflow-hidden shadow-xl transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between"
+            >
+              <!-- Decorative Themed Motif Accent -->
+              <div aria-hidden="true" class="pointer-events-none absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/5 flex items-center justify-center">
+                <i class="fa-solid ${style.decorIcon} text-3xl text-white/10"></i>
+              </div>
+
+              <div>
+                <div class="relative aspect-[16/10] overflow-hidden bg-[#060912] border-b border-white/10">
+                  <img
+                    src="${coverImg}"
+                    referrerpolicy="no-referrer"
+                    onerror="this.src='https://placehold.co/800x560/0f1629/93c5fd?text=ALBUM+COVER'"
+                    alt="${escapeHtml(album.title)}"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#070b16] via-transparent to-transparent opacity-80"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-mono border backdrop-blur-md ${style.badge}">
+                    <i class="fa-solid ${style.icon} mr-1"></i>
+                    ${escapeHtml(album.timeSlot)}
+                  </span>
+                  <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#070b16]/85 text-slate-200 border border-white/15">
+                    ${album.photos.length} ${album.photos.length === 1 ? "photo" : "photos"}
+                  </span>
+                </div>
+
+                <div class="p-5">
+                  <div class="flex items-center gap-2 text-[11px] font-mono ${style.accentText} mb-1">
+                    <i class="fa-solid ${style.decorIcon}"></i>
+                    <span>${escapeHtml(album.accentTag || "")}</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-white group-hover:text-sky-200 transition leading-snug">
+                    ${escapeHtml(album.title)}
+                  </h3>
+                </div>
+              </div>
+
+              <div class="px-5 pb-4 pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-200">
+                <span>Open album stream</span>
+                <span class="font-mono ${style.accentText} font-semibold">
+                  View <i class="fa-solid fa-arrow-left ml-1"></i>
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openAlbum(index) {
+      activeAlbumIndex = index;
+      renderAlbums();
+      renderActiveAlbum(index);
+
+      const modal = document.getElementById("album-modal");
+      const dialog = document.getElementById("album-modal-dialog");
+      if (dialog) {
+        dialog.classList.remove("animate-album-pop");
+        void dialog.offsetWidth;
+        dialog.classList.add("animate-album-pop");
+      }
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeAlbumModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      activeAlbumIndex = null;
+      renderAlbums();
+      const modal = document.getElementById("album-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function renderActiveAlbum(index) {
+      const album = portfolioState.albums[index];
+      if (!album) return;
+      const style = ALBUM_THEME_STYLES[album.theme] || ALBUM_THEME_STYLES.blue;
+
+      document.getElementById("active-album-time").textContent = `${album.timeSlot} • ${album.accentTag || ""}`;
+      document.getElementById("active-album-title").textContent = album.title;
+
+      const iconBox = document.getElementById("active-album-icon-box");
+      iconBox.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-lg shadow-md shrink-0 ${style.iconBg}`;
+      iconBox.innerHTML = `<i class="fa-solid ${album.icon}"></i>`;
+
+      const cardsGrid = document.getElementById("album-cards-grid");
+      cardsGrid.innerHTML = (album.photos || [])
+        .map((photo, pIdx) => {
+          const previewPayload = JSON.stringify({
+            badge: `${album.title} • ${album.timeSlot}`,
+            title: photo.title,
+            image: photo.image,
+            caption: photo.title,
+            date: `${album.title} (${album.timeSlot})`,
+            celebrate: false
+          });
+
+          return `
+            <div class="rounded-2xl bg-[#0e1629] border ${style.border} ${style.neonHover} overflow-hidden shadow-lg transition-all duration-300 ease-out flex flex-col justify-between">
+              <div
+                onclick='openLightbox(${previewPayload})'
+                class="relative aspect-[4/3] bg-[#060912] overflow-hidden cursor-pointer group"
+              >
+                <img
+                  src="${photo.image}"
+                  referrerpolicy="no-referrer"
+                  onerror="this.src='https://placehold.co/800x560/0f1629/93c5fd?text=TOUR+PHOTO'"
+                  alt="${escapeHtml(photo.title)}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#070b16]/85 text-slate-200 border border-white/15">
+                  <i class="fa-solid ${style.decorIcon} ${style.accentText} mr-1"></i>#${pIdx + 1}
+                </span>
+                <div class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-[#070b16]/85 text-white flex items-center justify-center border border-white/15">
+                  <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+                </div>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                  ${escapeHtml(photo.title)}
+                </p>
+                <button
+                  type="button"
+                  onclick='openLightbox(${previewPayload})'
+                  class="self-start text-[11px] font-mono ${style.accentText} hover:underline cursor-pointer"
+                >
+                  Preview picture <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openAlbumPhotoModal(albumIdx) {
+      const select = document.getElementById("input-photo-album");
+      if (select) select.value = String(albumIdx);
+      openAttachmentModal("photo");
+    }
+
+    function launchCelebrationRibbons() {
+      const colors = [
+        "#f43f5e",
+        "#fb923c",
+        "#facc15",
+        "#34d399",
+        "#38bdf8",
+        "#818cf8",
+        "#c084fc",
+        "#f472b6"
+      ];
+      const count = 65;
+      for (let i = 0; i < count; i++) {
+        const ribbon = document.createElement("div");
+        ribbon.className = "celebration-ribbon";
+        const color = colors[i % colors.length];
+        const left = Math.random() * 100;
+        const width = 6 + Math.random() * 6;
+        const height = 14 + Math.random() * 14;
+        const duration = 2.4 + Math.random() * 2.1;
+        const delay = Math.random() * 0.55;
+
+        ribbon.style.left = `${left}vw`;
+        ribbon.style.width = `${width}px`;
+        ribbon.style.height = `${height}px`;
+        ribbon.style.backgroundColor = color;
+        ribbon.style.boxShadow = `0 0 8px ${color}88`;
+        ribbon.style.animationDuration = `${duration}s`;
+        ribbon.style.animationDelay = `${delay}s`;
+
+        document.body.appendChild(ribbon);
+        setTimeout(() => {
+          ribbon.remove();
+        }, (duration + delay) * 1000 + 200);
+      }
+    }
+
+    function renderCertificate() {
+      const grid = document.getElementById("certificates-grid");
+      const cert = portfolioState.certificate || DEFAULT_PORTFOLIO_DATA.certificate;
+
+      grid.innerHTML = `
+        <div
+          onclick='openLightbox(${JSON.stringify({
+            badge: "CONGRATULATIONS • VERIFIED CERTIFICATE",
+            title: cert.title,
+            image: cert.image,
+            caption: "Issued by " + cert.issuer,
+            date: cert.date,
+            celebrate: true
+          })})'
+          class="group gemini-border-glow rounded-2xl bg-[#0e1629]/90 backdrop-blur-md overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.015] hover:shadow-[0_0_32px_rgba(168,85,247,0.55)] cursor-pointer flex flex-col"
+        >
+          <div class="relative aspect-[16/10] bg-[#060912] overflow-hidden border-b border-gemini-border">
+            <img
+              src="${cert.image}"
+              referrerpolicy="no-referrer"
+              onerror="this.src='https://placehold.co/900x650/0f1629/c084fc?text=ATTACH+YOUR+CERTIFICATE'"
+              alt="${escapeHtml(cert.title)}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#080c17]/90 backdrop-blur-md border border-purple-400/45 text-purple-200 text-[11px] font-mono flex items-center gap-1.5">
+              <i class="fa-solid fa-award"></i>
+              <span>Certificate</span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-mono text-sky-300">${escapeHtml(cert.date)}</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-1 group-hover:text-purple-200 transition">
+                ${escapeHtml(cert.title)}
+              </h3>
+            </div>
+            <div class="pt-4 mt-4 border-t border-gemini-border/80 flex items-center justify-between text-xs text-slate-300">
+              <span>${escapeHtml(cert.issuer)}</span>
+              <span class="text-sky-300 font-medium">Preview <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i></span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStats() {
+      const journals = Array.isArray(portfolioState.journals) ? portfolioState.journals : [];
+      const albums = Array.isArray(portfolioState.albums) ? portfolioState.albums : [];
+      const certCount = portfolioState.certificate ? 1 : 0;
+
+      document.getElementById("stat-journals").textContent = String(journals.length).padStart(2, "0");
+      document.getElementById("stat-photos").textContent = String(albums.length).padStart(2, "0");
+      document.getElementById("stat-certs").textContent = String(certCount).padStart(2, "0");
+    }
+
+    // =========================================================================
+    // LIGHTBOX & ATTACHMENT MODAL CONTROLS
+    // =========================================================================
+    function openLightbox(data) {
+      document.getElementById("lightbox-badge").textContent = data.badge;
+      document.getElementById("lightbox-title").textContent = data.title;
+      document.getElementById("lightbox-img").src = data.image;
+      document.getElementById("lightbox-caption").textContent = data.caption;
+      document.getElementById("lightbox-date").textContent = data.date;
+
+      const dialog = document.getElementById("lightbox-dialog");
+      if (dialog) {
+        dialog.classList.remove("animate-album-pop");
+        void dialog.offsetWidth;
+        dialog.classList.add("animate-album-pop");
+      }
+
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (data.celebrate) {
+        launchCelebrationRibbons();
+      }
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById("lightbox-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function openAttachmentModal(tab = "id") {
+      const modal = document.getElementById("attachment-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      switchAttachTab(tab);
+    }
+
+    function closeAttachmentModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById("attachment-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function switchAttachTab(tab) {
+      const tabs = ["id", "certificate", "photo", "journal"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const form = document.getElementById(`form-${t}`);
+        if (btn) {
+          if (t === tab) {
+            btn.classList.add("text-gemini-sky", "border-b-2", "border-gemini-blue", "font-semibold");
+            btn.classList.remove("text-slate-400");
+          } else {
+            btn.classList.remove("text-gemini-sky", "border-b-2", "border-gemini-blue", "font-semibold");
+            btn.classList.add("text-slate-400");
+          }
+        }
+        if (form) {
+          form.classList.toggle("hidden", t !== tab);
+        }
+      });
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addJournalItem(e) {
+      e.preventDefault();
+      const day = document.getElementById("input-journal-day").value.trim();
+      const dateLocation = document.getElementById("input-journal-meta").value.trim();
+      const title = document.getElementById("input-journal-title").value.trim();
+      const content = document.getElementById("input-journal-content").value.trim();
+
+      portfolioState.journals.push({
+        day,
+        dateLocation,
+        title,
+        content,
+        takeaways: ["ADV103 Reflection"]
+      });
+
+      saveState();
+      renderAll();
+      e.target.reset();
+      closeAttachmentModal();
+      showToast("Journal entry added!");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initialize on Window Load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      startHeroTypewriter();
+      initSmoothLanyardPhysics();
+    });
+  </script>
+</body>
+</html>
